@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Spor Dünyası: Türkiye'den ve dünyadan spor haberleri, futbol skorları, transfer gündemi ve branş haberleri.">
+<meta name="theme-color" content="#090a0d">
+<title>Spor Dünyası | Sporun Nabzı</title>
+<style>
+:root{--bg:#090a0d;--panel:#12151b;--panel2:#191d25;--red:#e32636;--text:#f5f6f8;--muted:#a5abb7;--line:#292e39;--green:#53d69a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1180px,92%);margin:auto}
+.top{background:#050608;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}.top .wrap{display:flex;justify-content:space-between;padding:8px 0}
+header{background:#0d0f13;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}.head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 0;flex-wrap:wrap}
+.logo{font-weight:950;font-size:25px;letter-spacing:-1px}.logo b{color:var(--red)}.tag{font-size:9px;color:var(--muted);letter-spacing:2px}
+nav{display:flex;gap:16px;flex-wrap:wrap}nav a{font-weight:700;font-size:13px;color:#ddd}nav a:hover{color:#ff5967}
+.search{background:var(--panel2);border:1px solid var(--line);border-radius:7px;color:white;padding:10px;width:175px}
+.breaking{background:linear-gradient(90deg,#97101e,var(--red));font-weight:800}.breaking .wrap{display:flex;gap:12px;align-items:center;padding:9px 0}.breaking b{background:white;color:#a90f20;padding:3px 7px;border-radius:3px;font-size:10px}
+.title{display:flex;align-items:center;gap:10px;margin:27px 0 14px;font-size:20px}.title:before{content:"";width:5px;height:22px;background:var(--red);border-radius:3px}
+.hero{margin-top:22px;min-height:330px;border-radius:12px;overflow:hidden;position:relative;background:linear-gradient(0deg,rgba(0,0,0,.94),rgba(0,0,0,.04)),radial-gradient(circle at 78% 25%,#75202b,#27202a 48%,#11141b 80%)}.hero:after{content:"⚽";position:absolute;right:8%;top:8%;font-size:150px;opacity:.15}.hero .copy{position:absolute;bottom:0;padding:27px;max-width:760px;z-index:1}.pill{display:inline-block;background:var(--red);padding:4px 9px;border-radius:4px;font-size:10px;font-weight:900;letter-spacing:1px}.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.12;margin:12px 0}.muted{color:var(--muted);font-size:12px}
+.scorebar{display:grid;grid-template-columns:1fr 1fr;gap:12px}.score{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:14px}.scorehead{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.match{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;font-weight:800}.match strong{font-size:20px}.live{color:var(--green);font-size:10px;font-weight:900}.notice{color:var(--muted);font-size:12px}
+.layout{display:grid;grid-template-columns:1fr 290px;gap:22px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.filter{background:var(--panel);border:1px solid var(--line);color:#ddd;border-radius:30px;padding:8px 13px;cursor:pointer;font-weight:700;font-size:12px}.filter.active,.filter:hover{background:var(--red);border-color:var(--red);color:white}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}.card:hover{border-color:#77313a}.cardbody{padding:14px}.card h3{font-size:17px;line-height:1.3;margin:7px 0}.card p{font-size:13px;color:var(--muted);margin:6px 0}.card .source{font-size:11px;color:#858c99;margin-top:10px}.card .source a{color:#ff6672;text-decoration:underline}.cat{font-size:10px;color:#ff5967;font-weight:900;text-transform:uppercase;letter-spacing:1px}
+.sidebox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 13px}.sidebox h3{margin:0 0 12px}.sidebox p{color:var(--muted);font-size:13px}.sidebox a{display:block;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.sidebox a:last-child{border:0}
+.status{font-size:12px;color:var(--muted);margin:8px 0}.load{background:var(--red);border:0;color:white;border-radius:6px;padding:10px 14px;font-weight:800;cursor:pointer}.empty{display:none;padding:20px;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:25px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.scorebar{grid-template-columns:1fr}.head{align-items:flex-start}nav{order:3;width:100%}.search{width:145px}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}.hero{min-height:300px}.hero .copy{padding:19px}.logo{font-size:22px}.search{width:125px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>SPORUN NABZI • TÜRKİYE VE DÜNYA</span><span id="today"></span></div></div>
+<header><div class="wrap head">
+<a class="logo" href="#"><b>SPOR</b> DÜNYASI<div class="tag">HER BRANŞ • TEK ADRES</div></a>
+<nav><a href="#haberler">Haberler</a><a href="#skorlar">Canlı Skor</a><a href="#transfer">Transfer</a><a href="#haberler">Futbol</a><a href="#haberler">Basketbol</a><a href="#haberler">Diğer Sporlar</a></nav>
+<input id="search" class="search" placeholder="Haber ara..." aria-label="Haber ara">
+</div></header>
+<div class="breaking"><div class="wrap"><b>SPOR GÜNDEMİ</b><span>Türkiye'den ve dünyadan son spor gelişmeleri</span></div></div>
+<main class="wrap">
+<section class="hero"><div class="copy"><span class="pill">SPOR DÜNYASI</span><h1>Türkiye'den ve dünyadan sporun nabzı</h1><div class="muted">Futbol, basketbol, tenis, motor sporları, dövüş sporları ve daha fazlası.</div></div></section>
+<section id="skorlar"><h2 class="title">Canlı futbol skorları</h2><div id="scores" class="scorebar"><div class="score"><div class="scorehead">CANLI SKOR</div><p class="notice">Skor servisine bağlanılıyor…</p></div></div><p id="scoreStatus" class="status">Skor verileri API bağlantısı kurulduğunda gösterilir.</p></section>
+<div class="layout">
+<section id="haberler"><h2 class="title">Son spor haberleri</h2>
+<div class="filters" id="filters">
+<button class="filter active" data-cat="all">Tümü</button><button class="filter" data-cat="football">Futbol</button><button class="filter" data-cat="basketball">Basketbol</button><button class="filter" data-cat="tennis">Tenis</button><button class="filter" data-cat="motorsport">Motor sporları</button><button class="filter" data-cat="combat">Dövüş sporları</button><button class="filter" data-cat="other">Diğer</button>
+</div>
+<div id="news" class="cards"><article class="card"><div class="cardbody"><span class="cat">Haber akışı</span><h3>Haberler yükleniyor</h3><p>Güncel başlıklar haber kaynaklarından getirilecek.</p></div></article></div><div id="empty" class="empty">Bu aramada haber bulunamadı.</div>
+</section>
+<aside>
+<div class="sidebox"><h3>Transfer gündemi</h3><p>Transfer haberleri ayrı akışta listelenir. Başlıkların kaynağı ve orijinal haber bağlantısı gösterilir.</p><a href="#haberler" id="transfer">Transfer haberlerini görüntüle ↓</a></div>
+<div class="sidebox"><h3>Spor branşları</h3><a href="#haberler">⚽ Futbol</a><a href="#haberler">🏀 Basketbol</a><a href="#haberler">🎾 Tenis</a><a href="#haberler">🏎️ Motor sporları</a><a href="#haberler">🥊 Boks & MMA</a><a href="#haberler">🏐 Voleybol</a><a href="#haberler">🏏 Kriket</a></div>
+<div class="sidebox"><h3>Bilgi</h3><p>Haber başlıkları kaynak yayınlara aittir. Sitede haberlerin kısa tanıtımı ve kaynağa giden bağlantı gösterilir; içerik izinsiz kopyalanmaz.</p></div>
+</aside></div>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> Spor Dünyası</span><span>Hakkımızda • İletişim • Gizlilik • Çerezler</span></div><div class="wrap" style="margin-top:10px">Canlı skorlar API anahtarı ve yayın ortamı ayarlandıktan sonra etkinleşir. Haber akışı kaynakların erişilebilirliğine bağlıdır.</div></footer>
+<script>
+const $=s=>document.querySelector(s);let category='all',allNews=[];
+$('#today').textContent=new Intl.DateTimeFormat('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());$('#year').textContent=new Date().getFullYear();
+const labels={football:'Futbol',basketball:'Basketbol',tennis:'Tenis',motorsport:'Motor sporları',combat:'Dövüş sporları',other:'Diğer'};
+function render(){const q=$('#search').value.toLocaleLowerCase('tr');const list=allNews.filter(n=>(category==='all'||n.category===category)&&(`${n.title} ${n.description} ${n.source}`).toLocaleLowerCase('tr').includes(q));$('#news').innerHTML=list.map(n=>`<article class="card"><div class="cardbody"><span class="cat">${labels[n.category]||'Spor'}</span><h3>${esc(n.title)}</h3><p>${esc(n.description||'Haberin ayrıntılarını kaynak yayın üzerinden okuyabilirsiniz.')}</p><div class="source">${esc(n.source)} · <a href="${safeUrl(n.url)}" target="_blank" rel="noopener noreferrer">Kaynağı oku ↗</a></div></div></article>`).join('');$('#empty').style.display=list.length?'none':'block'}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function safeUrl(u=''){try{const x=new URL(u);return ['https:','http:'].includes(x.protocol)?x.href:'#'}catch{return '#'}}
+document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelector('.filter.active').classList.remove('active');b.classList.add('active');category=b.dataset.cat;render()});$('#search').addEventListener('input',render);
+async function loadNews(){try{const r=await fetch('/api/news');if(!r.ok)throw Error('Haber servisi yanıt vermedi');const d=await r.json();allNews=d.items||[];render();if(!allNews.length)$('#news').innerHTML='<div class="card"><div class="cardbody">Şu anda haber akışı alınamadı. Biraz sonra tekrar deneyin.</div></div>'}catch(e){$('#news').innerHTML='<div class="card"><div class="cardbody"><h3>Haber akışı henüz bağlanmadı</h3><p>Site yayınlandıktan ve haber servisi etkinleştirildikten sonra güncel başlıklar burada görünecek.</p></div></div>'}}
+async function loadScores(){try{const r=await fetch('/api/scores');const d=await r.json();if(!r.ok)throw Error(d.error||'Skor servisi hazır değil');const games=d.response||[];$('#scores').innerHTML=games.length?games.slice(0,8).map(g=>`<div class="score"><div class="scorehead"><span>${esc(g.league?.name||'Futbol')}</span><span class="live">${esc(g.fixture?.status?.short||'')}</span></div><div class="match"><span>${esc(g.teams?.home?.name||'Ev sahibi')}</span><strong>${g.goals?.home??'-'} : ${g.goals?.away??'-'}</strong><span>${esc(g.teams?.away?.name||'Deplasman')}</span></div><div class="notice">${esc(g.fixture?.status?.elapsed?g.fixture.status.elapsed+"'":'Maç bilgisi')}</div></div>`).join(''):'<div class="score"><p class="notice">Şu anda canlı maç bulunamadı.</p></div>';$('#scoreStatus').textContent='Skor servisi güncellendi.'}catch(e){$('#scores').innerHTML='<div class="score"><div class="scorehead">CANLI SKOR</div><p class="notice">Skor API anahtarı henüz eklenmedi veya canlı maç bulunmuyor.</p></div>';$('#scoreStatus').textContent='Canlı skor için API-Football anahtarı gerekir.'}}
+loadNews();loadScores();setInterval(loadNews,10*60*1000);setInterval(loadScores,60*1000);
+</script>
+</body></html>
